@@ -1,0 +1,38 @@
+planning/research phase
+
+https://www.rogeralsing.com/2008/12/07/genetic-programming-evolution-of-mona-lisa/
+ - program keeps a string of DNA for polygon rendering
+- setup a random dna string, application start
+- copy current dna sequence and mutate slightly
+- use new dna to render polygons onto a canvas
+- compare canvas to source image
+- if new painting looks more like source image than last, overwrite current dna with new dna
+- repeat from initial copy.
+
+
+https://github.com/fogleman/primitive
+- algorithm finds single most optimal shape that can be drawn to minimize error btwn target and drawn img
+- repeats, adds one shape at a time
+- 50-200 shapes needed to have recognizable result
+- minimize mean squared error by adding one shape at a time
+- start with blank canvas, filled with solid oclor
+    - average color of target image
+    - call new blank canvas current image
+- start shape evaluation
+    - draw shape on top of current image, producing new img
+    - new img compared to target img to compute score
+    - use root mean square error to compute score
+        - current image + chape => new image
+        - RMSE(new image, target image) => score
+- shapes randomly generated and scored
+- then can mutate the shape (tweaking triangle vertex, radius/center, etc)
+    - re score
+- if mutation improves score, keep. otherwise rollback to previous state
+    - called hill climbing, prone to getting stuck in local minima
+    - done many times with many diff starting shapes
+    - can also generate n random shapes, pick the best one before start hill climbing
+    - simulated annealing another option, found hill climbing good and faster
+- when have found good scoring shape, add to current image, where remains unchanged
+- then repeat process as many times as desired
+
+
